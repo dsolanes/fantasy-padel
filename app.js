@@ -1,46 +1,26 @@
-{\rtf1\ansi\ansicpg1252\cocoartf2639
-\cocoascreenfonts1\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 ArialMT;\f1\froman\fcharset0 Times-Roman;}
-{\colortbl;\red255\green255\blue255;\red26\green26\blue26;\red255\green255\blue255;}
-{\*\expandedcolortbl;;\cssrgb\c13333\c13333\c13333;\cssrgb\c100000\c100000\c100000;}
-{\*\listtable{\list\listtemplateid1\listhybrid{\listlevel\levelnfc23\levelnfcn23\leveljc0\leveljcn0\levelfollow0\levelstartat1\levelspace360\levelindent0{\*\levelmarker \{disc\}}{\leveltext\leveltemplateid1\'01\uc0\u8226 ;}{\levelnumbers;}\fi-360\li720\lin720 }{\listname ;}\listid1}}
-{\*\listoverridetable{\listoverride\listid1\listoverridecount0\ls1}}
-\paperw11900\paperh16840\margl1440\margr1440\vieww9000\viewh8400\viewkind0
-\deftab720
-\pard\pardeftab720\partightenfactor0
-\ls1\ilvl0
-\f0\fs26 \cf2 \cb3 \expnd0\expndtw0\kerning0
-// Lista inicial de jugadores\cb1 \
-\ls1\ilvl0\cb3 let players = [\cb1 \
-\ls1\ilvl0\cb3 \{ nombre: \'93David Solanes\'94, puntos: 0 \},\cb1 \
-\ls1\ilvl0\cb3 \{ nombre: "Tomy Brazo de hierro\'94, puntos: 0 \},\cb1 \
-\ls1\ilvl0\cb3 \{ nombre: \'93Lloren\'e7 Correcaminos\'94, puntos: 0 \},\cb1 \
-\ls1\ilvl0\cb3 \{ nombre: \'93Victor Martell\'94, puntos: 0 \}\cb1 \
-\ls1\ilvl0\cb3 ];\cb1 \
-\
-\ls1\ilvl0\cb3 // Mostrar jugadores\cb1 \
-\ls1\ilvl0\cb3 function renderPlayers() \{\cb1 \
-\ls1\ilvl0\cb3 const table = document.getElementById("playersTable");\cb1 \
-\
-\ls1\ilvl0\cb3 // Limpia filas excepto encabezado\cb1 \
-\ls1\ilvl0\cb3 table.innerHTML = `\cb1 \
-\ls1\ilvl0\cb3 <tr>\cb1 \
-\ls1\ilvl0\cb3 <th>Jugador</th>\cb1 \
-\ls1\ilvl0\cb3 <th>Puntos</th>\cb1 \
-\ls1\ilvl0\cb3 <th>Acci\'f3n</th>\cb1 \
-\ls1\ilvl0\cb3 </tr>`;\cb1 \
-\
-\ls1\ilvl0\cb3 players.forEach((p, index) => \{\cb1 \
-\ls1\ilvl0\cb3 const row = document.createElement("tr");\cb1 \
-\
-\ls1\ilvl0\cb3 row.innerHTML = `\cb1 \
-\ls1\ilvl0\cb3 <td>$\{p.nombre\}</td>\cb1 \
-\ls1\ilvl0\cb3 <td>$\{p.puntos\}</td>\cb1 \
-\ls1\ilvl0\cb3 <td>\cb1 \
-\ls1\ilvl0\cb3 <button onclick="sumar($\{index\})">+5 puntos</button>\cb1 \
-\ls1\ilvl0\cb3 </td>\cb1 \
-\ls1\ilvl0\cb3 `;\cb1 \
-\ls1\ilvl0\cb3 table.appendChild(row);\cb1 \
-\ls1\ilvl0\cb3 \});\cb1 \
-\ls1\ilvl0\cb3 \}
-\f1\fs32 \cf3 \cb1 \
-}
+const KEY="padelFantasiaV1";
+const names=["Jugador 1","Jugador 2","Jugador 3","Jugador 4","Jugador 5","Jugador 6","Jugador 7","Jugador 8","Jugador 9","Jugador 10","Jugador 11","Jugador 12","Jugador 13","Jugador 14","Jugador 15","Jugador 16"];
+const prices=[100,94,108,103,105,96,112,101,98,107,95,102,110,97,106,104];
+const state=JSON.parse(localStorage.getItem(KEY))||{round:1,team:[],matches:[],players:names.map((name,i)=>({id:i+1,name,price:prices[i],points:0,wins:0,losses:0,sets:0,power:70+i%5,def:75+i%7,smash:72+i%9}))};
+const save=()=>localStorage.setItem(KEY,JSON.stringify(state));
+const money=n=>n+" M", initials=n=>n.split(" ").map(x=>x[0]).slice(0,2).join("").toUpperCase();
+const budget=()=>300-state.team.reduce((s,id)=>s+(state.players.find(p=>p.id===id)?.price||0),0);
+function toast(t){let x=document.getElementById("toast");x.textContent=t;x.classList.add("show");setTimeout(()=>x.classList.remove("show"),1700)}
+function card(p,market){return `<div class="player"><div class="playerhead"><div style="display:flex;gap:9px;align-items:center"><div class="avatar">${initials(p.name)}</div><div><div class="name">${p.name}</div><div class="mini">${p.wins}V · ${p.losses}D · ${p.points} pts</div></div></div><b class="price">${money(p.price)}</b></div><div class="stats"><div class="stat"><small>Nivel</small><b>${Math.round((p.power+p.def+p.smash)/3)}</b></div><div class="stat"><small>Defensa</small><b>${p.def}</b></div><div class="stat"><small>Remate</small><b>${p.smash}</b></div></div>${market?`<button class="primary" onclick="buy(${p.id})">Fichar</button>`:""}</div>`}
+function renderPlayers(){let q=document.getElementById("search").value.toLowerCase();document.getElementById("players").innerHTML=state.players.filter(p=>p.name.toLowerCase().includes(q)).map(p=>card(p,false)).join("")}
+function buy(id){if(state.team.length>=4)return toast("Máximo 4 jugadores");let p=state.players.find(x=>x.id===id);if(budget()<p.price)return toast("Presupuesto insuficiente");state.team.push(id);save();render();toast(p.name+" fichado")}
+window.buy=buy;
+function renderMarket(){document.getElementById("market").innerHTML=state.players.filter(p=>!state.team.includes(p.id)).map(p=>card(p,true)).join("")}
+function renderSelectors(){["a1","a2","b1","b2"].forEach(id=>document.getElementById(id).innerHTML=state.players.map(p=>`<option value="${p.id}">${p.name}</option>`).join(""))}
+function row(p,i){return `<div class="row"><span class="rank">#${i+1}</span><div><b>${p.name}</b><div class="mini">${p.wins}V · ${p.losses}D · ${p.sets} sets ganados</div></div><span class="points">${p.points} pts</span></div>`}
+function renderRanking(){let s=[...state.players].sort((a,b)=>b.points-a.points);document.getElementById("ranking").innerHTML=s.map(row).join("");document.getElementById("top").innerHTML=s.slice(0,5).map(row).join("")}
+function renderTeam(){let ps=state.team.map(id=>state.players.find(p=>p.id===id));document.getElementById("team").innerHTML=ps.length?ps.map(p=>`<div class="row"><div class="avatar">${initials(p.name)}</div><div><b>${p.name}</b><div class="mini">${money(p.price)} · ${p.points} pts</div></div><button class="link" onclick="sell(${p.id})">Vender</button></div>`).join(""):`<div class="empty">Equipo vacío. Ve a Mercado y ficha jugadores.</div>`}
+function sell(id){state.team=state.team.filter(x=>x!==id);save();render();toast("Jugador vendido")}
+window.sell=sell;
+function matchHTML(m){return `<div class="match"><div class="matchmain"><div><b>${m.a1} + ${m.a2}</b><div class="mini">vs ${m.b1} + ${m.b2}</div></div><div class="matchscore">${m.sa} - ${m.sb}</div></div><div class="mini">Puntos: ${m.aPts} para la pareja A · ${m.bPts} para la pareja B</div></div>`}
+function renderMatches(){document.getElementById("matches").innerHTML=state.matches.length?state.matches.slice().reverse().map(matchHTML).join(""):`<div class="empty">Todavía no hay resultados.</div>`;document.getElementById("recent").innerHTML=state.matches.length?state.matches.slice(-3).reverse().map(matchHTML).join(""):`<div class="empty">Todavía no hay partidos.</div>`}
+document.getElementById("matchForm").addEventListener("submit",e=>{e.preventDefault();let ids=["a1","a2","b1","b2"].map(x=>+document.getElementById(x).value),sa=+document.getElementById("sa").value,sb=+document.getElementById("sb").value;if(new Set(ids).size<4)return toast("No puedes repetir jugador");if(sa===sb)return toast("El resultado no puede empatar");let A=ids.slice(0,2),B=ids.slice(2),aWin=sa>sb,d=Math.floor(Math.abs(sa-sb)/2),ap=aWin?10+d:3,bp=aWin?3:10+d;A.forEach(id=>{let p=state.players.find(x=>x.id===id);p.points+=ap;p.wins+=aWin?1:0;p.losses+=aWin?0:1;p.sets+=aWin?1:0});B.forEach(id=>{let p=state.players.find(x=>x.id===id);p.points+=bp;p.wins+=aWin?0:1;p.losses+=aWin?1:0;p.sets+=aWin?0:1});let n=id=>state.players.find(p=>p.id===id).name;state.matches.push({a1:n(A[0]),a2:n(A[1]),b1:n(B[0]),b2:n(B[1]),sa,sb,aPts:ap,bPts:bp});save();render();toast("Resultado guardado")});
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{document.querySelectorAll("nav button").forEach(x=>x.classList.remove("active"));document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));b.classList.add("active");document.getElementById(b.dataset.tab).classList.add("active")});
+document.getElementById("search").addEventListener("input",renderPlayers);
+document.getElementById("reset").onclick=()=>{if(confirm("¿Borrar todos los datos de este navegador?")){localStorage.removeItem(KEY);location.reload()}};
+function render(){document.getElementById("round").textContent=state.round;document.getElementById("budget").textContent=money(budget())+" disponibles";document.getElementById("marketBudget").textContent=money(budget());renderPlayers();renderMarket();renderSelectors();renderRanking();renderTeam();renderMatches()}render();

@@ -1,38 +1,4 @@
-{\rtf1\ansi\ansicpg1252\cocoartf2639
-\cocoascreenfonts1\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 ArialMT;\f1\froman\fcharset0 Times-Roman;}
-{\colortbl;\red255\green255\blue255;\red26\green26\blue26;\red255\green255\blue255;}
-{\*\expandedcolortbl;;\cssrgb\c13333\c13333\c13333;\cssrgb\c100000\c100000\c100000;}
-{\*\listtable{\list\listtemplateid1\listhybrid{\listlevel\levelnfc23\levelnfcn23\leveljc0\leveljcn0\levelfollow0\levelstartat1\levelspace360\levelindent0{\*\levelmarker \{disc\}}{\leveltext\leveltemplateid1\'01\uc0\u8226 ;}{\levelnumbers;}\fi-360\li720\lin720 }{\listname ;}\listid1}
-{\list\listtemplateid2\listhybrid{\listlevel\levelnfc23\levelnfcn23\leveljc0\leveljcn0\levelfollow0\levelstartat1\levelspace360\levelindent0{\*\levelmarker \{disc\}}{\leveltext\leveltemplateid101\'01\uc0\u8226 ;}{\levelnumbers;}\fi-360\li720\lin720 }{\listname ;}\listid2}
-{\list\listtemplateid3\listhybrid{\listlevel\levelnfc23\levelnfcn23\leveljc0\leveljcn0\levelfollow0\levelstartat1\levelspace360\levelindent0{\*\levelmarker \{disc\}}{\leveltext\leveltemplateid201\'01\uc0\u8226 ;}{\levelnumbers;}\fi-360\li720\lin720 }{\listname ;}\listid3}}
-{\*\listoverridetable{\listoverride\listid1\listoverridecount0\ls1}{\listoverride\listid2\listoverridecount0\ls2}{\listoverride\listid3\listoverridecount0\ls3}}
-\paperw11900\paperh16840\margl1440\margr1440\vieww9000\viewh8400\viewkind0
-\deftab720
-\pard\pardeftab720\partightenfactor0
-\ls1\ilvl0
-\f0\fs26 \cf2 \cb3 \expnd0\expndtw0\kerning0
-body \{\cb1 \
-\ls1\ilvl0\cb3 font-family: Arial;\cb1 \
-\ls1\ilvl0\cb3 margin: 20px;\cb1 \
-\ls1\ilvl0\cb3 \}\
-\ls1\ilvl0\cb1 \
-\ls1\ilvl0\cb3 table \{\cb1 \
-\ls1\ilvl0\cb3 border-collapse: collapse;\cb1 \
-\ls1\ilvl0\cb3 width: 400px;\cb1 \
-\ls1\ilvl0\cb3 \}\cb1 \
-\pard\tx566\pardeftab720\partightenfactor0
-\cf2 \
-\pard\pardeftab720\partightenfactor0
-\ls2\ilvl0\cf2 \cb3 th, td \{\cb1 \
-\ls2\ilvl0\cb3 border: 1px solid #ddd;\cb1 \
-\ls2\ilvl0\cb3 padding: 10px;\cb1 \
-\ls2\ilvl0\cb3 \}\cb1 \
-\pard\tx566\pardeftab720\partightenfactor0
-\cf2 \
-\pard\pardeftab720\partightenfactor0
-\ls3\ilvl0\cf2 \cb3 button \{\cb1 \
-\ls3\ilvl0\cb3 padding: 5px 10px;\cb1 \
-\ls3\ilvl0\cb3 cursor: pointer;\cb1 \
-\ls3\ilvl0\cb3 \}
-\f1\fs32 \cf3 \cb1 \
-}
+:root{--bg:#f4f7f5;--card:#fff;--text:#14211b;--muted:#6b776f;--line:#e1e8e4;--green:#18a46d;--dark:#102019}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,sans-serif}.top{background:var(--dark);color:white;padding:16px max(16px,calc((100% - 1080px)/2));display:flex;justify-content:space-between;align-items:center}.top h1{margin:2px 0;font-size:24px}.top small{letter-spacing:2px;opacity:.65}.top button{background:transparent;color:#fff;border:1px solid #ffffff33;border-radius:8px;padding:8px 12px}main{max-width:1080px;margin:auto;padding:20px 14px 60px}.hero{background:linear-gradient(135deg,#12382b,#16815b);color:white;border-radius:20px;padding:25px;display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}.hero h2{font-size:29px;margin:12px 0 6px}.hero p{opacity:.8;margin:0}.hero>strong{font-size:30px;background:#ffffff18;padding:20px;border-radius:14px}nav{display:flex;gap:5px;overflow:auto;background:white;padding:6px;border-radius:12px;margin-bottom:16px;box-shadow:0 5px 20px #12381a10}nav button{border:0;background:none;padding:10px 14px;border-radius:8px;white-space:nowrap;color:var(--muted)}nav button.active{background:#e1f6ec;color:#08764d;font-weight:700}.page{display:none}.page.active{display:block}.cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}article{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:16px;box-shadow:0 6px 20px #12381a08}h2,h3{margin-top:0}.title{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}.title p{color:var(--muted);margin:0}.title input{padding:10px;border:1px solid var(--line);border-radius:9px}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.player{border:1px solid var(--line);border-radius:14px;padding:15px;background:#fff}.playerhead{display:flex;justify-content:space-between;gap:8px}.avatar{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#dff5eb;color:#08764d;font-weight:800;flex:none}.name{font-weight:800}.price,.green{color:#08764d;font-weight:800}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:13px 0}.stat{background:#f4f7f5;padding:7px;border-radius:8px;text-align:center}.stat small{display:block;color:var(--muted);font-size:10px}.stat b{font-size:14px}.primary{width:100%;background:var(--green);color:white;border:0;border-radius:9px;padding:10px;font-weight:800}.row{display:grid;grid-template-columns:38px 1fr auto;gap:10px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line)}.rank{font-weight:900;color:var(--muted)}.mini{font-size:12px;color:var(--muted)}.points{font-weight:900}.link{border:0;background:none;color:#08764d;font-weight:700}.empty{padding:20px;text-align:center;color:var(--muted)}form{display:grid;gap:11px}label{font-size:13px;font-weight:700}select,input{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;background:white}.score{display:flex;gap:8px;align-items:center}.score input{text-align:center}.rules p{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:9px}.match{padding:12px 0;border-bottom:1px solid var(--line)}.matchmain{display:flex;justify-content:space-between}.matchscore{font-size:20px;font-weight:900}#toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);opacity:0;background:#102019;color:#fff;padding:11px 16px;border-radius:9px;transition:.2s}#toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:750px){.cols{grid-template-columns:1fr}.cards{grid-template-columns:repeat(2,1fr)}.hero{display:block}.hero>strong{display:inline-block;margin-top:15px}.title{display:block}.title input{width:100%;margin-top:10px}}
+@media(max-width:480px){.cards{grid-template-columns:1fr}.hero h2{font-size:23px}}
